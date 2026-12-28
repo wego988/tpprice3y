@@ -383,8 +383,7 @@
       const n = Number(v);
       return (!isNaN(n) && n > 0) ? n : null;
     }
-
-    // 初始化資料（同時支援 GAS 內部與 GitHub Pages 外部 fetch）
+   // 初始化資料（同時支援 GAS 內部與 GitHub Pages 外部 fetch，加上時間戳記防止手機快取）
     function init() {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
@@ -394,7 +393,7 @@
           })
           .getDashboardData();
       } else {
-        fetch(GAS_API_URL)
+        fetch(GAS_API_URL + '&t=' + Date.now())
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.json();
